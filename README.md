@@ -4,6 +4,14 @@ English | [Magyar](README.hu.md)
 
 ![PostgreSQL plays MIDI?! No plugins. Just SQL. A blue elephant turns database rows into a glowing waveform.](assets/headline.png)
 
+![PostgreSQL 17 4169E1](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+![100% SQL orange](https://img.shields.io/badge/100%25-SQL-orange)
+![Docker Compose 2496ED](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![PowerShell Windows 5391FE](https://img.shields.io/badge/PowerShell-Windows-5391FE)
+![MIDI Polyphonic 8A2BE2](https://img.shields.io/badge/MIDI-Polyphonic-8A2BE2)
+![Audio 48kHz 00A86B](https://img.shields.io/badge/Audio-48kHz-00A86B)
+![Extensions Zero brightgreen](https://img.shields.io/badge/Extensions-Zero-brightgreen)
+
 **What happens when you ask a database to play a song instead of storing one?**
 
 PostgreSQL 17 reads the MIDI file, picks instruments, shifts the pitch of recorded samples, mixes overlapping notes and builds a playable WAV. All the audio processing runs in **SQL and PL/pgSQL**, without a custom extension or external synthesizer. PowerShell starts Docker Compose and hands the finished audio to Windows.
