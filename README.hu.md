@@ -4,6 +4,14 @@
 
 ![A PostgreSQL MIDI-t játszik: egy kék elefánt az adatbázis soraiból hanghullámot formál.](assets/headline.png)
 
+![PostgreSQL 17 4169E1](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+![100% SQL orange](https://img.shields.io/badge/100%25-SQL-orange)
+![Docker Compose 2496ED](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![PowerShell Windows 5391FE](https://img.shields.io/badge/PowerShell-Windows-5391FE)
+![MIDI Polyphonic 8A2BE2](https://img.shields.io/badge/MIDI-Polyphonic-8A2BE2)
+![Audio 48kHz 00A86B](https://img.shields.io/badge/Audio-48kHz-00A86B)
+![Extensions Zero brightgreen](https://img.shields.io/badge/Extensions-Zero-brightgreen)
+
 **Mi történik, ha az adatbázist nem a zene tárolására, hanem a megszólaltatására használjuk?**
 
 A PostgreSQL 17 beolvassa a MIDI-fájlt, kiválasztja a hangszereket, módosítja a hangminták hangmagasságát, összekeveri a szólamokat, majd elkészíti a WAV-fájlt. A hangfeldolgozás teljes egészében **SQL-ben és PL/pgSQL-ben** történik, saját bővítmény és külső szintetizátor nélkül. A PowerShell elindítja a rendszert, és átadja a kész hangot a Windowsnak.
