@@ -1,0 +1,69 @@
+SQL MIDI - Technical notes (run commands from the project root)
+
+Start Docker Desktop (Linux containers). From the project directory:
+  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\play-midi.ps1
+
+This starts Compose, waits for the database and plays Depeche Mode - Never Let Me Down Again.
+No local psql, password setup or SF2 file is needed. For another song:
+  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\play-midi.ps1 .\examples\spring-score.mid
+
+The stock postgres:17 image needs no extensions. On an empty volume, the
+entrypoint runs database/restore.sh, verifies SHA256SUMS, installs the SQL
+schema and restores the three dump parts with pg_restore. Keep database/
+and soundfonts/FluidR3-LICENSE.txt together. No SF2 download is needed.
+Only sf_records, sf_samples and sf_zones are included. Existing volumes
+are not restored or replaced. For an existing database with empty bank
+tables only, run: docker compose exec -T db bash /midi/database/restore.sh
+For optional manual reimport, place FluidR3_GM.sf2 in soundfonts/ and
+run CALL import_soundfont(); this replaces the bank in the current DB.
+Run .\tests\test-midi.ps1 for the four-second demo.
+
+Unchanged MIDI files reuse the last full import. Use -ForceRender after
+changing the renderer or instruments. -LimitMs 5000 renders only a preview
+on a cache miss, without replacing the full song. Use -SkipImport to replay
+pcm_blocks after manual database edits.
+Import generates one frequency row per note (equal temperament, A4=440 Hz).
+After editing midi_notes refresh the derived table before replaying:
+  CALL generate_frequencies('/midi/examples/popcorn-4.mid');
+The project directory is mounted read-only as /midi. PostgreSQL listens on
+127.0.0.1:5433 only. Data survives docker compose down. Compose initializes
+new volumes with a random password. Playback uses psql inside the container.
+For optional direct development access with local psql, run:
+  .\scripts\setup-db.ps1
+This sets the database password and generates
+sql-midi.password and a pgpass.conf entry under %APPDATA%\postgresql,
+outside this repository. Keep both private. Repeat after replacing the volume.
+For direct development with psql 17 on PATH:
+  .\scripts\db.ps1 -c "SELECT count(*) FROM midi_notes"
+
+Manual setup and import:
+  docker compose up -d --wait
+  docker compose exec -T db psql -U postgres -d midi -v ON_ERROR_STOP=1 -f /midi/sql/midi.sql
+  docker compose exec -T db psql -U postgres -d midi -c "CALL import_midi('/midi/examples/popcorn-4.mid');"
+
+SMF 0/1, PPQ timing. Reimport replaces only that path's notes.
+PostgreSQL mixes 200 ms mono PCM blocks (9600 frames at 48 kHz, 16 bits).
+Each event reserves only the blocks it overlaps. Source and destination
+offsets are precomputed in frames. The final block is not padded.
+Only voices needed for the song or preview are interpolated and enveloped.
+Each pitch uses the longest required sample prefix; loop mode 3 also
+distinguishes note-off times. Envelope and release curves are shared
+within a render, not stored permanently.
+Temporary prepared_samples and scheduled_notes separate waveform generation
+from overlap-add mixing. Up to twelve PostgreSQL parallel workers interpolate
+pitches, apply envelopes and mix independent blocks in successive stages.
+The shared unlogged work tables are dropped before
+commit; simultaneous renders queue for the workspace. Only the final
+PCM blocks persist. Run .\scripts\db.ps1 -f .\benchmarks\profile.sql for a rollback-only
+full-song benchmark against the current Popcorn PCM.
+Run .\scripts\db.ps1 -q -f .\benchmarks\bench-parallel.sql to compare 6 and 8 workers with
+100, 200 and 500 ms blocks. Each trial checks the entire WAV before rollback.
+After direct edits to midi_frequencies run CALL render_pcm('/midi/examples/popcorn-4.mid');
+PowerShell receives the complete WAV as Base64 and plays it from memory.
+PostgreSQL uses FluidR3 GM samples, program changes and channel 10 drums.
+SQL and PL/pgSQL interpolate original samples at each voice's playback
+rate without storing pitch variants. Pedals and pitch bends are not rendered.
+pcm_interpolate(pcm, stride, first_frame, last_frame, first_sample, stop_sample)
+returns floating-point samples from signed 16-bit little-endian PCM. Frame
+indices are zero-based and inclusive; stop_sample is exclusive. A stride
+of 0.5 halves playback speed. Optional loop arguments follow SF2 modes 1/3.

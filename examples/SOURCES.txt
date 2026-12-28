@@ -1,0 +1,16 @@
+MIDI editions from The Mutopia Project
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=NUMBER
+
+Public domain editions (Mutopia ID):
+931   beethoven-elise.mid      Beethoven: Fur Elise
+263   joplin-entertainer.mid   Scott Joplin: The Entertainer
+626   sousa-stars.mid          John Philip Sousa: The Stars and Stripes Forever
+108   mozart-turca.mid         Mozart: Rondo Alla Turca, KV 331
+1730  greensleeves.mid         Anonymous: Greensleeves to a Ground with Division
+
+Antonio Vivaldi: La Primavera / Spring, Op. 8 No. 1
+spring-score.mid, spring-score-1.mid, spring-score-2.mid (unchanged)
+The Mutopia Project, Mutopia-2010/02/08-301, maintainer smailliw
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=301
+Creative Commons Attribution-ShareAlike 3.0
+https://creativecommons.org/licenses/by-sa/3.0/

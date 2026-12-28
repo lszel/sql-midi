@@ -1,0 +1,3 @@
+database/soundfont.dump.* binary
+database/SHA256SUMS text eol=lf
+database/restore.sh text eol=lf

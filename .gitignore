@@ -1,0 +1,7 @@
+/soundfonts/FluidR3_GM.sf2
+sql-midi.password
+pgpass.conf
+.pgpass
+.env
+.env.*
+!.env.example
