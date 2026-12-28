@@ -66,26 +66,6 @@ WHERE song = '/midi/examples/greensleeves.mid';
 
 The [MIDI parser](sql/midi.sql) handles Standard MIDI Files 0 and 1 with PPQ timing, including tempo changes. The [SoundFont renderer](sql/soundfont.sql) selects samples by program, note and velocity, handles channel 10 drums, and reuses interpolated waveforms and envelope curves. It mixes into **48 kHz, 16-bit mono PCM**. Sustain pedals and pitch bends are not implemented.
 
-## Where did the time go?
-
-Full renders of the same Popcorn arrangement, excluding playback and cache hits:
-
-| Implementation | Wall time |
-| --- | ---: |
-| Sequential, 100 ms blocks | 257.69 s |
-| Reuse interpolated samples and envelopes | 162.66 s |
-| Parallel mixing | 77.87 s |
-| Parallel sample preparation and mixing | 53.66 s |
-| 200 ms blocks, 12 workers | **40.84 s** |
-
-That is **6.3× faster** than the sequential version on the test machine. Actual worker availability, CPU and storage matter. To reproduce the comparison, first render `examples\popcorn-4.mid` in full, then run:
-
-```powershell
-docker compose exec -T db psql -U postgres -d midi -f /midi/benchmarks/profile.sql
-```
-
-The [profiler](benchmarks/profile.sql) reports actual parallel workers and compares the complete WAV against the cache before rolling back. See [technical notes](docs/technical-notes.txt) for development access, restoration and additional benchmarks.
-
 ## Data, privacy and licensing
 
 This is a local demo, not a production service. Compose binds PostgreSQL to `127.0.0.1:5433` and mounts this directory read-only. Keep unrelated private files outside it. The optional [developer setup](scripts/setup-db.ps1) stores credentials in the Windows user profile, not here.
